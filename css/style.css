@@ -1,0 +1,486 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'SF UI Display', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #656565;
+  letter-spacing: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.button {
+  display: block;
+  background-color: #ff5c00;
+  border: none;
+  border-radius: 14px;
+  padding: 17px 30px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button:hover,
+.button:focus,
+.button:focus-visible {
+  background-color: #e04b00;
+  outline: none;
+}
+
+.button:active {
+  background-color: #c03a00;
+}
+
+.cta {
+  color: #656565;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.cta:hover,
+.cta:focus,
+.cta:focus-visible {
+  color: #ff5c00;
+  outline: none;
+}
+
+.cta:active {
+  color: #c03a00;
+}
+
+.main__wrapper {
+  width: 90%;
+  max-width: 1036px;
+  margin: 0 auto;
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  background-color: #f6f6f6;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover,
+.card:focus-visible,
+.card:has(*:focus) {
+  box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.15);
+  background-color: #fff;
+}
+
+.card__image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 959 / 640;
+  overflow: hidden;
+}
+
+.card__image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.card__product-info {
+  position: absolute;
+  bottom: -50%;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  padding: 20px;
+  transition: bottom 0.3s ease;
+}
+
+.card:hover .card__product-info {
+  bottom: 0;
+}
+
+/* Блок со слайдером */
+.card__slider-wrapper {
+  position: relative;
+}
+
+.card__slider-prev-button,
+.card__slider-next-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background:
+    url("../images/arrow.svg") no-repeat,
+    rgba(255, 255, 255, 0.5);
+  background-size: 9px 13px;
+  background-position: center;
+  backdrop-filter: blur(5px);
+  padding: 8px 7px;
+  width: 43px;
+  height: 43px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.card__slider-prev-button {
+  left: 15px;
+  transform: scaleX(-1) translateY(-50%);
+}
+
+.card__slider-next-button {
+  right: 15px;
+}
+
+.card__slider-pagination {
+  width: 100%;
+  padding: 10px 20px 0;
+}
+
+.card__slider-dots {
+  display: flex;
+  gap: 5px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.card__slider-dots li {
+  flex: 1;
+  height: 2px;
+  margin: 0;
+  line-height: 0;
+}
+
+.card__slider-dots li button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background-color: #e6e6e6;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  color: transparent;
+}
+
+.card__slider-dots li button::before {
+  display: none;
+}
+
+.card__slider-dots li.slick-active button {
+  background-color: #ff5c00;
+}
+
+.card__slider-dots li button:hover {
+  background-color: #ff8533;
+}
+
+/* Кнопка увеличения изображения */
+.card__zoom-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  transform: translate(0, 0);
+  z-index: 10;
+  background-color: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(5px);
+  padding: 8px 7px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.card__zoom-button:hover,
+.card__zoom-button:focus,
+.card__zoom-button:focus-visible {
+  transform: scale(1.1);
+  outline: none;
+}
+
+.card__zoom-icon {
+  width: 18px;
+  height: 18px;
+  color: #32312f;
+  display: block;
+}
+
+/* Блок с информацией о карточке */
+.card__information-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 20px 20px 14px;
+}
+
+.card__title-wrapper {
+  display: flex;
+  flex-direction: column;
+  row-gap: 3px;
+}
+
+.card__title {
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  color: #32312f;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Блок с выбором материалов */
+.card__mod-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card__mod-list {
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  gap: 5px;
+}
+
+.card__mod-item {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #32312f;
+  background-color: transparent;
+  font-size: 14px;
+  line-height: 1.5;
+  border: none;
+  transition: color 0.3s ease;
+}
+
+.card__mod-item:hover,
+.card__mod-item:focus-visible {
+  color: #ff5c00;
+  outline: none;
+}
+
+.card__mod-item--active {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  color: #fff;
+  background-color: #32312f;
+  border-radius: 18px;
+  padding-left: 37px;
+}
+
+.card__mod-item--active::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  width: 18px;
+  height: 18px;
+  background-color: #fff;
+  border-radius: 50%;
+}
+
+.card__mod-item--active::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 11px;
+  height: 8px;
+  background: url("../images/check.svg");
+}
+
+/* Блок с ценой */
+.card__info-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+  align-items: end;
+}
+
+.card__price-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.card__price {
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  color: #32312f;
+  white-space: nowrap;
+}
+
+.card__price-per-meter {
+  font-weight: 700;
+  color: #32312f;
+  white-space: nowrap;
+}
+
+.card__button {
+  opacity: 0;
+  transition: opacity 0.3s ease, background-color 0.3s ease;
+}
+
+.card:hover .card__button,
+.card:focus .card__button,
+.card:focus-visible .card__button,
+.card:has(*:focus) .card__button {
+  opacity: 1;
+}
+
+/* Нижняя часть карточки */
+.card__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid #e6e6e6;
+}
+
+.card__like {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background-color: #f6f6f6;
+  border-radius: 18px;
+  padding: 6px 12px;
+  cursor: pointer;
+  border: none;
+}
+
+.card__like:hover,
+.card__like:focus-visible {
+  background-color: #e6e6e6;
+  outline: none;
+}
+
+.card__like-icon {
+  width: 17px;
+  height: 15px;
+  color: #a1a5ad;
+  transition: color 0.3s ease;
+}
+
+.card__like:hover .card__like-icon,
+.card__like:focus-visible .card__like-icon {
+  color: #ff5c00;
+  outline: none;
+}
+
+.card__like--liked .card__like-icon {
+  color: #ff5c00;
+}
+
+.card__like-count {
+  font-family: 'SF UI Display', Arial, sans-serif;
+  font-weight: 700;
+  color: #32312f;
+}
+
+.card__cta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+@media (max-width: 1024px) {
+  .card__button {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .main__wrapper {
+    width: 100%;
+    padding: 50px 20px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card__product-info {
+    display: none;
+  }
+
+  .card__title {
+    font-size: 18px; 
+  }
+
+  .card__price {
+    font-size: 18px; 
+  }
+
+  .card__mod-item {
+    font-size: 13px; 
+  }
+
+  .card__button {
+    padding: 14px 20px; 
+    font-size: 14px;
+  }
+
+  .card__like-count {
+    font-size: 13px;
+  }
+
+  .cta {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 375px) {
+    .card__mod-list {
+        flex-wrap: wrap;
+    }
+}
